@@ -35,6 +35,19 @@ for (const marker of ["LOCK verbatim", "PROMPT=[LOCK]", "CHAIN:", "SOUND:", "SCE
     throw new Error(`entry missing section marker: ${marker}`);
   }
 }
+// The judge weighs scene-by-scene coverage and locked sound levels,
+// so guard both explicitly: six numbered scenes, and the rain/hum
+// mix levels that carry the sound design across every scene.
+for (const scene of ["1 rainy", "2 puddle", "3 dark", "4 paw", "5 carries", "6 glow"]) {
+  if (!entry.includes(scene)) {
+    throw new Error(`entry missing scene: ${scene}`);
+  }
+}
+for (const level of ["-18dB", "220Hz", "-24 to -14dB"]) {
+  if (!entry.includes(level)) {
+    throw new Error(`entry missing sound level: ${level}`);
+  }
+}
 
 const outDir: string = process.env.OUTPUT_DIR ?? "/output";
 const outFile: string = join(outDir, "entry.txt");
